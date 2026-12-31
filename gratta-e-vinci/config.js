@@ -48,23 +48,22 @@ window.CONFIG = {
      SOLO etichette, descrizioni e icone di riserva. NESSUN peso: il premio lo decide
      il SERVER (tabella public.prizes, estrazione a urna sulle scorte annuali). */
   prizes: [
-    { id: "iphone",      label: "iPhone 18",        description: "Hai vinto un iPhone 18!",                isJackpot: true },
-    /* 2 PlayStation 5 a rilascio scaglionato (gen/set 2027): id diversi, stessa icona. ps5_mag disattivata dal 25/11/2026 (schema 50.000) */
-    { id: "playstation", label: "PlayStation 5", description: "Hai vinto una PlayStation 5! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "playstation" },
-    { id: "ps5_set",     label: "PlayStation 5", description: "Hai vinto una PlayStation 5! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "playstation" },
-    { id: "maschera", label: "Maschera viso Shark", description: "Hai vinto una maschera viso Shark! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "maschera" },
-    { id: "tv60", label: "TV 60 pollici", description: "Hai vinto una TV da 60 pollici! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "tv" },
-    { id: "tv60_2", label: "TV 60 pollici", description: "Hai vinto una TV da 60 pollici! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "tv" },
-    { id: "pizza",       label: "Pizza gratis",     description: "Una pizza omaggio a scelta dal menù.",   isJackpot: false },
-    { id: "buono10",     label: "Buono da 10 €",    description: "Hai vinto un buono da 10 €! Valido dal lunedì al venerdì. Mostra questa schermata al locale.", isJackpot: false },
-    { id: "buono5",      label: "Buono da 5 €",     description: "Hai vinto un buono da 5 € da usare al tuo prossimo ordine! Mostra questa schermata al locale.", isJackpot: false, icon: "buono5" },
-    { id: "bibita",      label: "Bibita analcolica omaggio", description: "Una bibita analcolica omaggio sul prossimo ordine.", isJackpot: false },
-    { id: "patatine",    label: "Patatine omaggio", description: "Patatine omaggio sul prossimo ordine.",  isJackpot: false },
+    { id: "iphone", label: "iPhone 18 o Bimby (a scelta del vincitore)", description: "Hai vinto un iPhone 18 o un Bimby, a scelta! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "iphone" },
+    { id: "playstation", label: "PlayStation 5, TV 60\", Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal (a scelta del vincitore)", description: "Hai vinto un premio a scelta tra PlayStation 5, TV 60 pollici, Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "grande_premio" },
+    { id: "ps5_set", label: "PlayStation 5, TV 60\", Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal (a scelta del vincitore)", description: "Hai vinto un premio a scelta tra PlayStation 5, TV 60 pollici, Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "grande_premio" },
+    { id: "tv60", label: "PlayStation 5, TV 60\", Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal (a scelta del vincitore)", description: "Hai vinto un premio a scelta tra PlayStation 5, TV 60 pollici, Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "grande_premio" },
+    { id: "tv60_2", label: "PlayStation 5, TV 60\", Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal (a scelta del vincitore)", description: "Hai vinto un premio a scelta tra PlayStation 5, TV 60 pollici, Tineco, Dyson Airwrap o Buono da 1.000 € da spendere al Royal! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "grande_premio" },
+    { id: "casa_beauty", label: "Friggitrice ad aria, Piastra ghd, Cofanetto Skincare, Macchina del caffè o Buono da 500 € da spendere al Royal (a scelta del vincitore)", description: "Hai vinto un premio a scelta tra friggitrice ad aria, piastra ghd, cofanetto skincare, macchina del caffè o Buono da 500 € da spendere al Royal! Mostra questa schermata al locale per il ritiro.", isJackpot: true, icon: "casa_beauty" },
+    { id: "pizza", label: "Pizza Margherita gratis", description: "Una Pizza Margherita omaggio sul prossimo ordine.", isJackpot: false, icon: "pizza" },
+    { id: "buono10", label: "Buono da 10 €", description: "Hai vinto un buono da 10 €! Valido dal lunedì al venerdì. Mostra questa schermata al locale.", isJackpot: false },
+    { id: "buono5", label: "Buono da 5 €", description: "Hai vinto un buono da 5 € da usare al tuo prossimo ordine! Mostra questa schermata al locale.", isJackpot: false, icon: "buono5" },
+    { id: "tazza", label: "Tazza bianca Royal", description: "Hai vinto una tazza bianca Royal! Mostra questa schermata al locale per il ritiro.", isJackpot: false, icon: "tazza" },
+    { id: "bibita", label: "Bibita analcolica omaggio", description: "Una bibita analcolica omaggio sul prossimo ordine.", isJackpot: false },
+    { id: "patatine", label: "Patatine omaggio", description: "Patatine omaggio sul prossimo ordine.", isJackpot: false },
     { id: "crocchette", label: "Crocchette di patate omaggio", description: "Crocchette di patate omaggio sul prossimo ordine.", isJackpot: false, icon: "crocchette" },
-    { id: "bocconcini", label: "Bocconcini di pollo omaggio", description: "Bocconcini di pollo omaggio sul prossimo ordine.", isJackpot: false, icon: "bocconcini" },
     { id: "petali", label: "Petali di patate omaggio", description: "Petali di patate omaggio sul prossimo ordine.", isJackpot: false, icon: "petali" },
     { id: "spirale", label: "Spirali di patate omaggio", description: "Spirali di patate omaggio sul prossimo ordine.", isJackpot: false, icon: "spirale" },
     { id: "arancinetti", label: "Arancinetti omaggio", description: "Arancinetti omaggio sul prossimo ordine.", isJackpot: false, icon: "arancinetti" },
-    { id: "ritenta",     label: "Ritenta",          description: "Non hai vinto questa volta. Ritenta: un biglietto ogni 15 € di spesa!", isJackpot: false, isLosing: true }
+    { id: "ritenta", label: "Ritenta", description: "Non hai vinto questa volta. Ritenta: un biglietto ogni 15 € di spesa!", isJackpot: false, isLosing: true }
   ]
 };

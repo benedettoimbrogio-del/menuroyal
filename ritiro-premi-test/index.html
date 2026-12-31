@@ -148,6 +148,33 @@
     return d.toLocaleDateString("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric" }) +
       " alle " + d.toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
   }
+  function formatEuro(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return "";
+    var sign = n < 0 ? "-" : "";
+    n = Math.abs(n);
+    var cents = Math.round(n * 100);
+    var whole = Math.floor(cents / 100);
+    var frac = cents % 100;
+    var grouped = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    if (frac === 0) return sign + grouped + " €";
+    return sign + grouped + "," + (frac < 10 ? "0" : "") + frac + " €";
+  }
+  function isVenuePickupPrize(r) {
+    if (!r) return false;
+    if (r.is_jackpot) return true;
+    var id = String(r.prize || "").toLowerCase();
+    var icon = String(r.icon || "").toLowerCase();
+    var label = String(r.prize_label || "").toLowerCase();
+    if (id === "tazza" || icon === "tazza" || label.indexOf("tazza") !== -1) return true;
+    if (id === "iphone" || icon === "iphone" || label.indexOf("iphone") !== -1 || label.indexOf("bimby") !== -1) return true;
+    if (id === "casa_beauty" || icon === "casa_beauty") return true;
+    if (id === "playstation" || id === "ps5_set" || id === "tv60" || id === "tv60_2" || id === "ps5_mag") return true;
+    return false;
+  }
+  function needsNextOrderReminder(r) {
+    return !!(r && r.status !== "invalid" && r.scratched && r.win && !isVenuePickupPrize(r));
+  }
   function extractToken(text) {
     text = String(text || "").trim();
     var m = text.match(/[?&]t=([A-Za-z0-9-]+)/);
@@ -222,8 +249,10 @@
       $("rPrize").querySelector(".label").textContent = r.prize_label || r.prize;
       $("rPrize").querySelector(".desc").textContent = r.win ? (r.prize_description || "") : "";
       var v = $("rPrize").querySelector(".value");
-      v.classList.toggle("hidden", !(r.win && r.value_eur));
-      if (r.value_eur) v.textContent = "Valore " + Number(r.value_eur).toLocaleString("it-IT") + " €";
+      var euro = Number(r.value_eur);
+      var showValue = !!(r.win && isFinite(euro) && euro > 0);
+      v.classList.toggle("hidden", !showValue);
+      if (showValue) v.textContent = "Valore " + formatEuro(euro);
     }
     $("rScratched").textContent = r.status === "invalid" ? "—" : (r.scratched ? "Sì, il " + fmt(r.scratched_at) : "No");
     $("rRedeemed").textContent = r.status === "invalid" ? "—" : (r.redeemed ? "Sì, il " + fmt(r.redeemed_at) : "No");
@@ -240,7 +269,7 @@
         (justRedeemed ? "Registrato il " : "Premio già consegnato il ") + fmt(r.redeemed_at) + (justRedeemed ? "." : ". Non consegnare di nuovo."));
     else { setStatus("s-ok", "✓ PREMIO VALIDO", "Da consegnare: non ancora ritirato."); canRedeem = true; }
     $("redeemBox").classList.toggle("hidden", !canRedeem);
-    $("reminder").classList.toggle("hidden", !(r.status !== "invalid" && r.scratched && r.win));
+    $("reminder").classList.toggle("hidden", !needsNextOrderReminder(r));
     show("resultView");
   }
 

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161210">
+  <meta name="description" content="Prenota il tuo tavolo al Royal Randazzo dal lunedì al venerdì. Ristorante · Pizzeria in Via dei Franco, 34 - Randazzo. Tel. 095 921625.">
+  <title>Prenota il tuo tavolo · Royal Randazzo</title>
+  <link rel="icon" href="logo_crest.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #161210;
+      --espresso-2: #221c18;
+      --espresso-3: #2c241f;
+      --gold: #D4A359;
+      --gold-2: #E8C48A;
+      --gold-dim: rgba(212, 163, 89, 0.18);
+      --cream: #FAF2EE;
+      --cream-dim: #E8D9D0;
+      --ink: #1C1613;
+      --muted: #C9B8AE;
+      --line: rgba(212, 163, 89, 0.28);
+      --danger: #E07A6A;
+      --wa: #1FA855;
+      --wa-2: #25D366;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --tap: 52px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -10%, rgba(212, 163, 89, 0.16), transparent 55%),
+        radial-gradient(ellipse 70% 40% at 100% 20%, rgba(212, 163, 89, 0.06), transparent 50%),
+        var(--espresso);
+      color: var(--cream);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold-2); }
+    button, input, textarea { font: inherit; }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 10px;
+      z-index: 20;
+    }
+    .skip:focus { top: 12px; }
+
+    .wrap {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mini img {
+      width: 42px;
+      height: 56px;
+      object-fit: contain;
+    }
+    .brand-mini strong {
+      display: block;
+      font-family: Cinzel, Georgia, serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+    .brand-mini span {
+      display: block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .call-chip {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--espresso-2);
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(44, 36, 31, 0.92), rgba(22, 18, 16, 0.96));
+      box-shadow: var(--shadow);
+      padding: 22px 18px 24px;
+      text-align: center;
+    }
+    .hero-visual {
+      display: grid;
+      place-items: center;
+      margin: 4px auto 18px;
+      position: relative;
+      width: min(280px, 78vw);
+      height: min(280px, 78vw);
+    }
+    .pizza-crop {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 50%;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+    }
+    .hero-visual .pizza {
+      width: 132%;
+      height: 132%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center 46%;
+    }
+    .hero-visual .crest {
+      position: absolute;
+      width: 78px;
+      height: auto;
+      bottom: -10px;
+      right: -4px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+    }
+    .kicker {
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 8px;
+      padding: 0 8px;
+    }
+    h1 {
+      font-family: Cinzel, Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.55rem, 6.4vw, 2.35rem);
+      line-height: 1.18;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .subhead {
+      color: var(--cream-dim);
+      font-size: 1.02rem;
+      max-width: 34em;
+      margin: 0 auto 16px;
+    }
+    .focus-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--line);
+      color: var(--gold-2);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .promo {
+      margin-top: 16px;
+      padding: 16px 16px 14px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #2a221c, #1d1815);
+      border: 1px solid var(--line);
+    }
+    .promo h2 {
+      font-family: Cinzel, Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--gold-2);
+      margin-bottom: 8px;
+    }
+    .promo p { color: var(--cream-dim); font-size: 0.95rem; }
+    .promo ul {
+      margin: 10px 0 0 1.1em;
+      color: var(--cream);
+      font-size: 0.92rem;
+    }
+    .promo li { margin: 4px 0; }
+    .promo .fine {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .card {
+      margin-top: 16px;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 20px 16px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-family: Cinzel, Georgia, serif;
+      font-size: 1.28rem;
+      margin-bottom: 4px;
+    }
+    .card .lead {
+      color: #6a564c;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0 0 18px;
+    }
+    legend, .label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .hint {
+      display: block;
+      color: #7a655b;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      appearance: none;
+      border: 1.5px solid #e2d2c8;
+      background: #fff;
+      color: var(--ink);
+      min-height: var(--tap);
+      min-width: 64px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .pill small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.72rem;
+      color: #7a655b;
+      text-transform: capitalize;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--cream);
+    }
+    .pill[aria-pressed="true"] small { color: var(--gold-2); }
+    .pill:focus-visible,
+    .btn:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    .call-chip:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .date-extra {
+      margin-top: 10px;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      min-height: var(--tap);
+      border: 1.5px solid #e2d2c8;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .people-extra { margin-top: 10px; }
+    .people-extra[hidden],
+    .confirm[hidden],
+    .form-error[hidden] { display: none; }
+
+    .form-error {
+      background: #fdecea;
+      color: #8a2d22;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 56px;
+      border: 0;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 12px 16px;
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #e0b56d, var(--gold));
+      color: #1a120e;
+    }
+    .btn-wa {
+      background: linear-gradient(180deg, var(--wa-2), var(--wa));
+      color: #fff;
+      font-size: 1.08rem;
+    }
+    .btn-call {
+      margin-top: 10px;
+      background: var(--espresso);
+      color: var(--cream);
+    }
+    .btn-ghost {
+      margin-top: 10px;
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid #e2d2c8;
+    }
+
+    .confirm {
+      margin-top: 16px;
+      background: #fff;
+      border: 1.5px solid #ead9cf;
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .confirm h3 {
+      font-family: Cinzel, Georgia, serif;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .summary {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #f0e4dc;
+      padding-bottom: 6px;
+    }
+    .summary dt { color: #7a655b; font-weight: 600; }
+    .summary dd { font-weight: 700; text-align: right; }
+    .confirm-note {
+      color: #6a564c;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer .brand-foot {
+      font-family: Cinzel, Georgia, serif;
+      color: var(--cream);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+    footer p { margin: 4px 0; }
+    footer .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+      margin-top: 12px;
+    }
+    footer a {
+      color: var(--gold-2);
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .wrap { padding: 28px 20px 56px; }
+      .hero { padding: 32px 28px 30px; }
+      .hero-visual { width: 320px; height: 320px; }
+      .hero-visual .crest { width: 92px; right: -2px; }
+      .card { padding: 28px 26px 28px; }
+      .pill { min-width: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#prenota">Vai al modulo di prenotazione</a>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-mini">
+        <img src="logo_crest.png" alt="" width="42" height="56">
+        <div>
+          <strong>Royal Randazzo</strong>
+          <span>Ristorante · Pizzeria</span>
+        </div>
+      </div>
+      <a class="call-chip" href="tel:+39095921625">095 921625</a>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual">
+        <div class="pizza-crop">
+          <img class="pizza" src="pizza_royal.jpg" alt="Pizza Royal appena sfornata" width="500" height="500">
+        </div>
+        <img class="crest" src="logo_crest.png" alt="Stemma Royal Randazzo" width="92" height="123">
+      </div>
+      <p class="kicker">Royal Randazzo · Ristorante · Pizzeria</p>
+      <h1 id="hero-title">La tua serata al Royal, dal lunedì al venerdì</h1>
+      <p class="subhead">Prenota il tuo tavolo in 20 secondi · Ogni 15 € di spesa ricevi un Gratta e Vinci Royal</p>
+      <p class="focus-banner">Prenota il tuo tavolo dal lunedì al venerdì</p>
+    </section>
+
+    <aside class="promo" aria-labelledby="gev-title">
+      <h2 id="gev-title">Gratta e Vinci Royal 2027</h2>
+      <p>«Ogni 15 € di spesa su un unico scontrino ricevi 1 Gratta e Vinci Royal · 1 biglietto su 5 vince! Ritiro premi alla cassa mostrando il QR.»</p>
+      <ul>
+        <li><strong>Super Premio:</strong> iPhone 18 oppure Bimby a scelta</li>
+        <li><strong>Grandi Premi:</strong> PlayStation 5, TV 60", Tineco, Dyson Airwrap oppure Buono Royal da 1.000 €</li>
+        <li><strong>Casa &amp; Beauty:</strong> Friggitrice ad aria, Piastra ghd, Cofanetto Skincare, Macchina del caffè oppure Buono Royal da 500 €</li>
+        <li>Tazze Royal, Pizza Margherita gratis, Buoni da 5 € (spendibili su App e WhatsApp) e Buoni da 10 €</li>
+      </ul>
+      <p class="fine">Via dei Franco, 34 - Randazzo · Tel. 095 921625</p>
+    </aside>
+
+    <main class="card" id="prenota">
+      <h2>Prenota il tuo tavolo</h2>
+      <p class="lead">Scegli giorno, orario e coperti. Poi invia la conferma su WhatsApp al 095 921625.</p>
+
+      <form id="booking-form" novalidate>
+        <p class="form-error" id="form-error" hidden></p>
+
+        <fieldset>
+          <legend>Giorno</legend>
+          <div class="pills" id="day-pills" role="group" aria-label="Prossimi giorni feriali"></div>
+          <div class="date-extra">
+            <label class="label" for="date-picker">Oppure scegli un altro giorno feriale</label>
+            <input type="date" id="date-picker" name="date-picker">
+            <span class="hint" id="date-label"></span>
+            <span class="hint">Solo dal lunedì al venerdì. Sabato e domenica non sono disponibili.</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Orario</legend>
+          <div class="pills" id="time-pills" role="group" aria-label="Orario">
+            <button type="button" class="pill" data-time="19:30" aria-pressed="false">19:30</button>
+            <button type="button" class="pill" data-time="20:00" aria-pressed="false">20:00</button>
+            <button type="button" class="pill" data-time="20:30" aria-pressed="true">20:30</button>
+            <button type="button" class="pill" data-time="21:00" aria-pressed="false">21:00</button>
+            <button type="button" class="pill" data-time="21:30" aria-pressed="false">21:30</button>
+            <button type="button" class="pill" data-time="22:00" aria-pressed="false">22:00</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Persone</legend>
+          <div class="pills" id="people-pills" role="group" aria-label="Numero di persone">
+            <button type="button" class="pill" data-people="2" aria-pressed="true">2</button>
+            <button type="button" class="pill" data-people="3" aria-pressed="false">3</button>
+            <button type="button" class="pill" data-people="4" aria-pressed="false">4</button>
+            <button type="button" class="pill" data-people="5" aria-pressed="false">5</button>
+            <button type="button" class="pill" data-people="6" aria-pressed="false">6</button>
+            <button type="button" class="pill" data-people="7" aria-pressed="false">7</button>
+            <button type="button" class="pill" data-people="8+" aria-pressed="false">8+</button>
+          </div>
+          <div class="people-extra" id="people-extra" hidden>
+            <label class="label" for="people-count">Quante persone?</label>
+            <input type="number" id="people-count" name="people-count" min="8" max="30" inputmode="numeric" placeholder="Es. 10">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <label class="label" for="full-name">Nome e cognome</label>
+          <input type="text" id="full-name" name="full-name" autocomplete="name" required maxlength="80" placeholder="Mario Rossi">
+        </fieldset>
+
+        <fieldset>
+          <label class="label" for="phone">Telefono</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required maxlength="20" inputmode="tel" placeholder="333 1234567">
+        </fieldset>
+
+        <fieldset>
+          <label class="label" for="notes">Note <span class="hint" style="display:inline;font-weight:500">(facoltative)</span></label>
+          <textarea id="notes" name="notes" maxlength="240" placeholder="Seggiolone, compleanno, preferenze…"></textarea>
+        </fieldset>
+
+        <button type="submit" class="btn btn-gold">Prenota il tuo tavolo</button>
+      </form>
+
+      <section class="confirm" id="confirm" hidden aria-live="polite">
+        <h3>Riepilogo prenotazione</h3>
+        <p class="confirm-note">Controlla i dati e invia la conferma su WhatsApp. Il tavolo è richiesto al Royal Randazzo, Via dei Franco, 34 - Randazzo.</p>
+        <dl class="summary" id="summary"></dl>
+        <a class="btn btn-wa" id="wa-link" href="https://wa.me/39095921625" target="_blank" rel="noopener noreferrer">Invia conferma su WhatsApp</a>
+        <a class="btn btn-call" id="call-link" href="tel:+39095921625">Chiama 095 921625</a>
+        <button type="button" class="btn btn-ghost" id="edit-booking">Modifica i dati</button>
+      </section>
+    </main>
+
+    <footer>
+      <p class="brand-foot">Royal Randazzo – Ristorante · Pizzeria</p>
+      <p>Via dei Franco, 34 - Randazzo</p>
+      <p>Tel. <a href="tel:+39095921625">095 921625</a></p>
+      <div class="links">
+        <a href="https://ordina.komandaprint.com/pizzeria-royal" target="_blank" rel="noopener noreferrer">App Royal</a>
+        <a href="https://wa.me/39095921625" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="../">Menù digitale</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var WEEKDAYS = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+      var WEEKDAYS_SHORT = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+      var MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+      var MONTHS_SHORT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+      var WA_BASE = "https://wa.me/39095921625";
+
+      var state = {
+        date: null,
+        time: "20:30",
+        people: "2",
+        peopleCount: 2
+      };
+
+      var dayPills = document.getElementById("day-pills");
+      var datePicker = document.getElementById("date-picker");
+      var peopleExtra = document.getElementById("people-extra");
+      var peopleCount = document.getElementById("people-count");
+      var form = document.getElementById("booking-form");
+      var formError = document.getElementById("form-error");
+      var confirmBox = document.getElementById("confirm");
+      var summary = document.getElementById("summary");
+      var waLink = document.getElementById("wa-link");
+      var editBtn = document.getElementById("edit-booking");
+
+      function startOfDay(d) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+
+      function isWeekday(d) {
+        var day = d.getDay();
+        return day >= 1 && day <= 5;
+      }
+
+      function toISODate(d) {
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+
+      function parseISODate(value) {
+        var parts = String(value || "").split("-");
+        if (parts.length !== 3) return null;
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(d.getTime())) return null;
+        return startOfDay(d);
+      }
+
+      function formatLong(d) {
+        return WEEKDAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+      }
+
+      function nextWeekdays(count, from) {
+        var dates = [];
+        var cursor = startOfDay(from);
+        while (dates.length < count) {
+          if (isWeekday(cursor)) dates.push(new Date(cursor.getTime()));
+          cursor.setDate(cursor.getDate() + 1);
+        }
+        return dates;
+      }
+
+      function setPressed(group, matcher) {
+        var buttons = group.querySelectorAll(".pill");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute("aria-pressed", matcher(buttons[i]) ? "true" : "false");
+        }
+      }
+
+      function showError(message) {
+        formError.hidden = !message;
+        formError.textContent = message || "";
+      }
+
+      function renderDays() {
+        var today = startOfDay(new Date());
+        var days = nextWeekdays(10, today);
+        dayPills.innerHTML = "";
+        days.forEach(function (d, index) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill";
+          btn.dataset.date = toISODate(d);
+          btn.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+          btn.innerHTML = "<small>" + WEEKDAYS_SHORT[d.getDay()] + "</small>" + d.getDate() + " " + MONTHS_SHORT[d.getMonth()];
+          btn.addEventListener("click", function () {
+            selectDate(d, true);
+          });
+          dayPills.appendChild(btn);
+        });
+        datePicker.min = toISODate(today);
+        var max = new Date(today.getTime());
+        max.setDate(max.getDate() + 90);
+        datePicker.max = toISODate(max);
+        selectDate(days[0], false);
+      }
+
+      function selectDate(d, fromPill) {
+        state.date = startOfDay(d);
+        var iso = toISODate(state.date);
+        setPressed(dayPills, function (btn) { return btn.dataset.date === iso; });
+        if (!fromPill || datePicker.value) datePicker.value = iso;
+        document.getElementById("date-label").textContent = "Giorno scelto: " + formatLong(state.date);
+        showError("");
+      }
+
+      function bindPills(group, attr, onPick) {
+        group.addEventListener("click", function (event) {
+          var btn = event.target.closest(".pill");
+          if (!btn || !group.contains(btn)) return;
+          setPressed(group, function (el) { return el === btn; });
+          onPick(btn.getAttribute(attr));
+        });
+      }
+
+      function digitsOnly(value) {
+        return String(value || "").replace(/\D+/g, "");
+      }
+
+      function currentPeople() {
+        if (state.people === "8+") {
+          var n = Number(peopleCount.value);
+          return n;
+        }
+        return Number(state.people);
+      }
+
+      function buildMessage(payload) {
+        var lines = [
+          "Ciao Royal Randazzo, vorrei prenotare un tavolo.",
+          "Giorno: " + payload.dayLabel,
+          "Orario: " + payload.time,
+          "Persone: " + payload.people,
+          "Nome: " + payload.name,
+          "Telefono: " + payload.phone
+        ];
+        if (payload.notes) lines.push("Note: " + payload.notes);
+        lines.push("Prenotazione dal lunedì al venerdì.");
+        return lines.join("\n");
+      }
+
+      function renderSummary(payload) {
+        summary.innerHTML = "";
+        [
+          ["Giorno", payload.dayLabel],
+          ["Orario", payload.time],
+          ["Persone", String(payload.people)],
+          ["Nome", payload.name],
+          ["Telefono", payload.phone],
+          ["Note", payload.notes || "—"]
+        ].forEach(function (row) {
+          var wrap = document.createElement("div");
+          var dt = document.createElement("dt");
+          var dd = document.createElement("dd");
+          dt.textContent = row[0];
+          dd.textContent = row[1];
+          wrap.appendChild(dt);
+          wrap.appendChild(dd);
+          summary.appendChild(wrap);
+        });
+      }
+
+      bindPills(document.getElementById("time-pills"), "data-time", function (value) {
+        state.time = value;
+      });
+
+      bindPills(document.getElementById("people-pills"), "data-people", function (value) {
+        state.people = value;
+        var extra = value === "8+";
+        peopleExtra.hidden = !extra;
+        if (extra) {
+          peopleCount.focus();
+        } else {
+          state.peopleCount = Number(value);
+        }
+      });
+
+      datePicker.addEventListener("change", function () {
+        var picked = parseISODate(datePicker.value);
+        if (!picked) return;
+        var today = startOfDay(new Date());
+        if (picked < today) {
+          showError("Scegli una data da oggi in poi.");
+          datePicker.value = state.date ? toISODate(state.date) : "";
+          return;
+        }
+        if (!isWeekday(picked)) {
+          showError("Le prenotazioni sono disponibili dal lunedì al venerdì.");
+          datePicker.value = state.date ? toISODate(state.date) : "";
+          return;
+        }
+        selectDate(picked, false);
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        showError("");
+
+        var name = document.getElementById("full-name").value.trim();
+        var phone = document.getElementById("phone").value.trim();
+        var notes = document.getElementById("notes").value.trim();
+        var people = currentPeople();
+
+        if (!state.date || !isWeekday(state.date)) {
+          showError("Scegli un giorno dal lunedì al venerdì.");
+          return;
+        }
+        if (!state.time) {
+          showError("Scegli un orario.");
+          return;
+        }
+        if (state.people === "8+" && (!people || people < 8 || people > 30)) {
+          showError("Indica quante persone siete, da 8 a 30.");
+          peopleCount.focus();
+          return;
+        }
+        if (name.length < 2) {
+          showError("Inserisci nome e cognome.");
+          document.getElementById("full-name").focus();
+          return;
+        }
+        if (digitsOnly(phone).length < 8) {
+          showError("Inserisci un numero di telefono valido.");
+          document.getElementById("phone").focus();
+          return;
+        }
+
+        var payload = {
+          dayLabel: formatLong(state.date),
+          time: state.time,
+          people: people,
+          name: name,
+          phone: phone,
+          notes: notes
+        };
+        var text = buildMessage(payload);
+        waLink.href = WA_BASE + "?text=" + encodeURIComponent(text);
+        renderSummary(payload);
+        confirmBox.hidden = false;
+        confirmBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      editBtn.addEventListener("click", function () {
+        confirmBox.hidden = true;
+        document.getElementById("full-name").focus();
+      });
+
+      renderDays();
+    })();
+  </script>
+</body>
+</html>
